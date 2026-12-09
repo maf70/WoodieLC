@@ -22,10 +22,8 @@ void restart_boiler(u8 e) {
     temperature_vis = -127;
     temperature_error_eau = 0;
     temperature_error_vis = 0;
-    temperature_error_same = 0;
     temperature_error_eau_total = 0;
     temperature_error_vis_total = 0;
-    temperature_error_same_total = 0;
     sonde_error_0 = 0;
     sonde_error_0_total = 0;
     sonde_error_1 = 0;
@@ -175,18 +173,11 @@ void loop() {
     temperature_error_vis++;
     if ( temperature_error_vis_total < 255 ) temperature_error_vis_total++;
   }
-  else if ( temperature_vis == temperature_eau ) {
-    // Should not occurs, don't take it in account
-    temperature_error_same++;
-    if ( temperature_error_same_total < 255 ) temperature_error_same_total++;
-    temperature_vis = -127;  // Force la valeur à -1 au lieu de garder l'ancienne
-  }
 
   // On accepte une erreur de lecture temperature par minute
   if (++Compteur_secondes >= 60 ) {
     if ( temperature_error_eau > 1) temperature_error_eau--;
     if ( temperature_error_vis > 1) temperature_error_vis--;
-    if ( temperature_error_same > 1) temperature_error_same--;
     if ( sonde_error_0 > 1) sonde_error_0--;
     if ( sonde_error_1 > 1) sonde_error_1--;
     if ( sonde_error_X > 1) sonde_error_X--;
@@ -221,7 +212,7 @@ void loop() {
         memorise_temperature_eau = temperature_eau;
         etat = ETAT_STOP;
       }
-    if ( temperature_error_eau + temperature_error_vis + temperature_error_same >= PROBE_READ_FAIL_MAX) {
+    if ( temperature_error_eau + temperature_error_vis >= PROBE_READ_FAIL_MAX) {
         mode = MODE_ERREUR;
         error = ERROR_TEMP_ERROR;
         memorise_temperature_vis = temperature_vis;

@@ -1,6 +1,6 @@
 
-#define VERSION_DATE   "25-Nov-26"
-#define VERSION_NB     "1.00"
+#define VERSION_DATE   "09-dec-26"
+#define VERSION_NB     "1.01"
 
 /********************************************************
  * Constantes
@@ -51,7 +51,7 @@
 #define PROBE_SELECT_MIN            1
 #define PROBE_SELECT_MAX            2
 #define PROBE_ERROR_MAX             5
-#define PROBE_READ_FAIL_MAX         10
+#define PROBE_READ_FAIL_MAX         8
 
 
 // EEPROM storage address

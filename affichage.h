@@ -19,7 +19,6 @@ extern int tic;
 extern int nb_cycle;
 extern u8 temperature_error_eau_total;
 extern u8 temperature_error_vis_total;
-extern u8 temperature_error_same_total;
 extern u8 sonde_error_0_total;
 extern u8 sonde_error_1_total;
 extern u8 sonde_error_X_total;

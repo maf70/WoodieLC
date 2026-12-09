@@ -93,8 +93,6 @@ void affiche_boiler(const u8 etat, const u8 screen){
     display.print(temperature_error_eau_total , DEC);
     display.print(" ");
     display.print(temperature_error_vis_total , DEC);
-    display.print(" ");
-    display.print(temperature_error_same_total , DEC);
     display.print("  ");
     display.print(sonde_error_0_total , DEC);
     display.print(" ");
@@ -105,7 +103,7 @@ void affiche_boiler(const u8 etat, const u8 screen){
   else
   {
     display.println(temperature_error_eau_total + temperature_error_vis_total \
-                  + temperature_error_same_total + sonde_error_0_total        \
+                  + sonde_error_0_total        \
                   + sonde_error_1_total + sonde_error_X_total, DEC);
   }
   if (screen == BOILER_SCREEN_DEBUG ) {
@@ -143,7 +141,7 @@ void affiche_secu(const u8 secu){
   display.print(" ");
   display.print(memorise_temperature_vis, DEC);
   display.print(" ");
-  display.print(temperature_error_eau_total + temperature_error_vis_total + temperature_error_same_total, DEC);
+  display.print(temperature_error_eau_total + temperature_error_vis_total, DEC);
   display.print(" ");
   display.print(sonde_error_0_total + sonde_error_1_total + sonde_error_X_total, DEC);
   display.print(" ");
@@ -176,8 +174,6 @@ void affiche_error(const u8 erreur){
   display.print(temperature_error_eau_total, DEC);
   display.print(" ");
   display.print(temperature_error_vis_total, DEC);
-  display.print(" ");
-  display.print(temperature_error_same_total, DEC);
   display.print(" ");
   display.print(sonde_error_0_total, DEC);
   display.print(" ");
