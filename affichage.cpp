@@ -145,7 +145,30 @@ void affiche_secu(const u8 secu){
   display.print(" ");
   display.print(sonde_error_0_total + sonde_error_1_total + sonde_error_X_total, DEC);
   display.print(" ");
-  display.print(tic++);
+
+  unsigned long jours = tic / 86400;
+  unsigned long heures = (tic % 86400) / 3600;
+  unsigned long minutes = (tic % 3600) / 60;
+  unsigned long secondes = tic % 60;
+
+  if (jours > 0) {
+    display.print(jours, DEC);
+    display.print("J ");
+    display.print(heures, DEC);
+    display.print("h ");
+  } else if (heures > 0) {
+    display.print(heures, DEC);
+    display.print("h ");
+    display.print(minutes, DEC);
+    display.print("mn ");
+  } else if (minutes > 0) {
+    display.print(minutes, DEC);
+    display.print("mn ");
+  } else {
+    display.print(secondes, DEC);
+    display.print("s");
+  }
+
 }
 
 void affiche_error(const u8 erreur){

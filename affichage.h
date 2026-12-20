@@ -15,7 +15,7 @@ extern int temperature_vis;
 extern int memorise_temperature_eau;
 extern int memorise_temperature_vis;
 extern u8 millis_overflow;
-extern int tic;
+extern unsigned long tic;
 extern int nb_cycle;
 extern u8 temperature_error_eau_total;
 extern u8 temperature_error_vis_total;

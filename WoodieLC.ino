@@ -204,6 +204,7 @@ void loop() {
         memorise_temperature_vis = temperature_vis;
         memorise_temperature_eau = temperature_eau;
         etat = ETAT_STOP;
+        tic = 0;
       }
     if ( temperature_eau > -20 && temperature_eau <= temperature_secu && etat != ETAT_FORCE_CHAUFFE) {
         mode = MODE_SECU;
@@ -211,6 +212,7 @@ void loop() {
         memorise_temperature_vis = temperature_vis;
         memorise_temperature_eau = temperature_eau;
         etat = ETAT_STOP;
+        tic = 0;
       }
     if ( temperature_error_eau + temperature_error_vis >= PROBE_READ_FAIL_MAX) {
         mode = MODE_ERREUR;
@@ -286,8 +288,9 @@ void loop() {
     Ventilo.arret();
     MoteurVis.arret();
 
-    // Display
+    // Display the time elapsed since entering security mode
     affiche_secu(error);
+    tic++;
 
     // Button management
     if (BOK_st > 0 ) {

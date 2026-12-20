@@ -46,7 +46,7 @@ u8 moteur_duree_inversion = MOTEUR_DUREE_INVERSION;
 u8 moteur_vitesse_min     = MOTEUR_VITESSE_MIN;
 u8 moteur_blocage_max     = MOTEUR_BLOCAGE_MAX;
 u8 blocage = 0;
-int tic = 0;
+unsigned long tic = 0;
 
 // Boiler management
 uint16_t tempo_cycle   = TEMPO_CYCLE;

@@ -1,6 +1,6 @@
 
-#define VERSION_DATE   "09-dec-26"
-#define VERSION_NB     "1.01"
+#define VERSION_DATE   "20-dec-26"
+#define VERSION_NB     "1.02"
 
 /********************************************************
  * Constantes
