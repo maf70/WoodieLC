@@ -8,9 +8,9 @@
 // 1. DIMENSIONS DU MOTEUR
 // ----------------------------
 // Diamètre du moteur (en mm)
-mD = 12;
+mD = 12.5;
 // Épaisseur du moteur (en mm)
-mE = 10;
+mE = 10.5;
 // Longueur du moteur (en mm)
 mL = 12;
 
