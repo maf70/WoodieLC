@@ -289,7 +289,7 @@ void loop() {
     MoteurVis.arret();
 
     // Display the time elapsed since entering security mode
-    affiche_secu(error);
+    affiche_secu(error, boiler_screen);
     tic++;
 
     // Button management
@@ -297,6 +297,8 @@ void loop() {
       if (ERROR_TEMP_SECU == error) restart_boiler(ETAT_FORCE_CHAUFFE);
       else restart_boiler(ETAT_REPOS);
     }
+    if (BUP_st > 0 ) { boiler_screen = BOILER_SCREEN_DEFAULT ; }
+    else if (BDOWN_st > 0 ) { boiler_screen = BOILER_SCREEN_DEBUG ; };
   break;
 
   case MODE_ERREUR:
@@ -305,13 +307,16 @@ void loop() {
     MoteurVis.arret();
 
     // Display
-    affiche_error(error);
+    affiche_error(error, boiler_screen);
+    tic++;
     
     // Button management
     if (BOK_st > 0 ) {
       if (ERROR_TEMP_SECU == error) restart_boiler(ETAT_FORCE_CHAUFFE);
       else restart_boiler(ETAT_REPOS);
     }
+    if (BUP_st > 0 ) { boiler_screen = BOILER_SCREEN_DEFAULT ; }
+    else if (BDOWN_st > 0 ) { boiler_screen = BOILER_SCREEN_DEBUG ; };
   break;
   
   case MODE_STOP:

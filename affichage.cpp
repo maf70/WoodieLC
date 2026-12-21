@@ -42,21 +42,21 @@ void affiche_date(const u8 detail)
     display.print("J ");
     if ( detail) {
       display.print(uptime%86400/3600);
-      display.println("h ");
+      display.print("h ");
     }
   } else if ( uptime / 3600 >= 1 ) {
     display.print(uptime/3600);
     display.print("h ");
     if ( detail) {
       display.print((uptime%3600)/60);
-      display.println("mn ");
+      display.print("mn ");
     }
   } else if ( uptime / 60 >= 1 ) {
     display.print(uptime/60);
     display.print("mn ");
     if ( detail) {
       display.print(uptime%60);
-      display.println("s ");
+      display.print("s ");
     }
   } else {
     display.print(uptime%60);
@@ -149,9 +149,32 @@ static void affiche_duree(unsigned long duree)
   }
 }
 
-void affiche_secu(const u8 secu){
+static void affiche_details_debug(void)
+{
+  display.print(temperature_error_eau_total, DEC);
+  display.print(" ");
+  display.print(temperature_error_vis_total, DEC);
+  display.print(" ");
+  display.print(sonde_error_0_total, DEC);
+  display.print(" ");
+  display.print(sonde_error_1_total, DEC);
+  display.print(" ");
+  display.println(sonde_error_X_total, DEC);
+  display.print(stat_cycle_total, DEC);
+  display.print(" ");
+  display.print(stat_chauffe_total, DEC);
+  display.print(" ");
+  display.print(stat_cycle, DEC);
+  display.print(" ");
+  display.println(stat_repos, DEC);
+  display.print(VERSION_NB);
+  display.print(" ");
+  affiche_duree(tic);
+}
 
-  display.println(" SECURITE");
+void affiche_secu(const u8 secu, const u8 screen){
+
+  display.print("SECU: ");
   switch ( secu ) {
     case ERROR_TEMP_SECU:
       display.print("Te");
@@ -162,22 +185,24 @@ void affiche_secu(const u8 secu){
     default:
       display.print("S?");
   }
-  display.print(" ");
-  display.print(memorise_temperature_eau, DEC);
-  display.print(" ");
-  display.print(memorise_temperature_vis, DEC);
-  display.print(" ");
-  display.print(temperature_error_eau_total + temperature_error_vis_total, DEC);
-  display.print(" ");
-  display.print(sonde_error_0_total + sonde_error_1_total + sonde_error_X_total, DEC);
-  display.print(" ");
-
-  affiche_duree(tic);
+  display.println();
+  if (screen != BOILER_SCREEN_DEBUG) {
+    display.print(temperature_eau, DEC);
+    display.print(" ");
+    display.print(temperature_vis, DEC);
+    display.print(" ");
+    display.print(temperature_error_eau_total + temperature_error_vis_total + sonde_error_0_total + sonde_error_1_total + sonde_error_X_total, DEC);
+    display.println();
+    affiche_duree(tic);
+  } else {
+    display.setTextSize(1);
+    affiche_details_debug();
+  }
 }
 
-void affiche_error(const u8 erreur){
+void affiche_error(const u8 erreur, const u8 screen){
 
-  display.println(" ERREUR ");
+  display.print("ERR: ");
   switch ( erreur ) {
     case ERROR_1_PROBE:
       display.print("1T");
@@ -197,19 +222,19 @@ void affiche_error(const u8 erreur){
     default:
       display.print("E?");
   }
-  display.print(" ");
-  display.print(temperature_error_eau_total, DEC);
-  display.print(" ");
-  display.print(temperature_error_vis_total, DEC);
-  display.print(" ");
-  display.print(sonde_error_0_total, DEC);
-  display.print(" ");
-  display.print(sonde_error_1_total, DEC);
-  display.print(" ");
-  display.print(sonde_error_X_total, DEC);
-  display.print(" ");
-  affiche_duree(tic);
-  tic++;
+  display.println();
+  if (screen != BOILER_SCREEN_DEBUG) {
+    display.print(temperature_eau, DEC);
+    display.print(" ");
+    display.print(temperature_vis, DEC);
+    display.print(" ");
+    display.print(temperature_error_eau_total + temperature_error_vis_total + sonde_error_0_total + sonde_error_1_total + sonde_error_X_total, DEC);
+    display.println();
+    affiche_duree(tic);
+  } else {
+    display.setTextSize(1);
+    affiche_details_debug();
+  }
 }
 
 
