@@ -52,167 +52,195 @@ Pour les tests, un banc de test remplace la chaudiere :
 
 ## Mode d'emploi
 
-### Mise sous tension:
-- la chaudiere demarre toute seule si la temperature de l'eau n'est pas trop basse, ce qui veut dire qu'elle n'est probablement pas éteinte (cas d'une coupure de courant)
-- La chaudiere se met en erreur si l'eau est trop froide. Une action manuelle doit etre effectuée pour démarrer la chaudiere.
+### Boutons
 
-### Affichage
+| Bouton | Repère | Rôle général |
+|---|---|---|
+| **MENU** | S1 / A0 | Navigation entre les menus |
+| **OK** | S2 / A1 | Validation, redémarrage ou action selon l'écran |
+| **DOWN** | S3 / A2 | Affichage détaillé ou commande manuelle selon l'écran |
+| **UP** | S4 / A3 | Retour à l'affichage normal ou commande manuelle |
 
-Quel que soit l'état de la chaudiere:
-- la premiere ligne indique toujours l'état des capteurs
-- La deuxieme ligne indique le Menu courant ou l'état de la chaudiere ds le menu ON
-- Les 3eme et 4eme lignes indiquent des information relatives au menu.
+Les actions dépendent de l'écran. Les changements d'affichage sont généralement visibles au tour de boucle suivant, environ une seconde.
 
-| Ligne| item 1 | item 2 | item 3 | item 4 |
-|:--------|-------|--|--|--|
-|1| Temperature EAU| Capteur Optique|Nb Blocage moteur/vis|Temperature VIS|
-|2| Menu ou etat de la chaudiere||||
-|3| Informations contextuelle||||
-|4| Informations contextuelle||||
+### Affichage commun
 
-### Menu ON:
-![](images/Screen_ON.jpg)
+La première ligne rappelle toujours la température de l'eau, le nombre de détections optiques, le nombre de blocages moteur/vis et la température de la vis. Un `#` remplace une température lorsque la sonde est invalide.
 
-| Ligne| item 1 | item 2 | item 3 | item 4 |
-|:--------|-------|--|--|--|
-|1| Temperature EAU| Capteur Optique|Nb Blocage moteur/vis|Temperature VIS|
-|2| Menu ou etat de la chaudiere: "DEMARRAGE / REPOS / CHAUFFE"||||
-|3| Avancement du cycle|Nb de cycle en cours|||
-|4| Nb de cycle de la chauffe precedente (si different de 0)|Temps entre les deux dernières chauffes (si different de 0)|||
+### Écrans et commandes
 
-Les états de la chaudiere:
-- REPOS : Le seuil haut a été atteint, on arrete les cycles de chauffe.
-- CHAUFFE : Le seuil bas a été atteint, on enchaine les cycle de chauffe
-- DEMARRAGE : Le seuil de securité a été atteint, la premiere chauffe a été déclenchée manuellement
+| Écran | Description | OK | MENU | UP | DOWN |
+|---|---|---|---|---|---|
+| **VERSION / mise sous tension** | Affiche `VERSION`, la date et le numéro de version. Au démarrage, passe automatiquement en chaudière après environ 3 secondes. | Relance la chaudière en `REPOS`; peut sauter le décompte initial. | Sur `VERSION`, relance la chaudière. Sur `POWER_ON`, aucune action. | Aucune action | Aucune action |
+| **BOILER** | Affiche `REPOS`, `CHAUFFE`, `DEMARRAGE` ou `STOP`, l'avancement du cycle et les statistiques. | Aucune action | Passe en `ARRET` et arrête les actionneurs. | Affichage normal | Affichage debug détaillé en taille 1 |
+| **SECU** | Affiche `SECU:` avec `Te` ou `Tv`, les températures, le total des erreurs et la durée depuis l'entrée en sécurité. | Redémarre la chaudière : chauffage forcé pour `Te`, `REPOS` sinon. | Passe en `ARRET`. | Affichage normal | Affichage debug détaillé en taille 1 |
+| **ERREUR** | Affiche `ERR:` avec le code d'erreur, les températures, le total des erreurs et la durée du compteur. | Redémarre la chaudière en `REPOS`, sauf pour `Te` qui utilise le chauffage forcé. | Passe en `ARRET`. | Affichage normal | Affichage debug détaillé en taille 1 |
+| **ARRET** | Affiche `ARRET`, `INV VENTIL` et `VIS REGL.` pour les commandes manuelles. | Démarre le ventilateur. | Passe en `REGLAGE`. | Démarre le moteur/vis en sens inverse. | Démarre le moteur/vis en sens normal. |
+| **REGLAGE** | Affiche le nom et la valeur du paramètre en cours de modification. | Valide la valeur et passe au paramètre suivant. En fin de liste, redémarre la chaudière. | Passe en `STATS`. | Incrémente la valeur. | Décrémente la valeur. |
+| **STATS** | Affiche le temps depuis la mise sous tension, le nombre total de cycles et le nombre total de chauffes. | Relance la chaudière en `REPOS`. | Passe en `VERSION`. | Aucune action | Aucune action |
+
+### Menu ON
+
+**Normal (T2)**
+
+```text
+54 12 0 50
+ CHAUFFE
+120 3 3
+4 125
+```
+
+**Debug (T2 + détails T1)**
+
+```text
+54 12 0 50
+ CHAUFFE
+120 3
+2 1  0 0 0
+10 4 4 125
+1.03 2J 3h 0
+```
+
+- **Normal** : état de la chaudière, `tic`, nombre de cycles en cours, total des erreurs, `stat_cycle` et `stat_repos`.
+- **Debug** : compteurs d'erreurs température et sondes séparés, statistiques de cycles, numéro de version et temps de fonctionnement depuis la mise sous tension.
+
+Les états sont `REPOS` (attente du seuil de démarrage), `CHAUFFE` (cycles normaux), `DEMARRAGE` (chauffage forcé) et `STOP` (chaudière arrêtée).
 
 ### Menu ARRET
-![](images/Screen_stop.jpg)
 
-Description:
-| Ligne| item 1 | item 2 | item 3 | item 4 |
-|:--------|-------|--|--|--|
-|1| Temperature EAU| Capteur Optique|Nb Blocage moteur/vis|Temperature VIS|
-|2| "ARRET"||||
-|3| Label "inversion vis"|||Label "Ventilateur"|
-|4| Label "vis"|||Label "Reglages"|  
+```text
+54 12 0 50
+  ARRET
+INV VENTIL
+VIS  REGL.
+```
 
-Commandes:
-| Bouton | Action|
-|:--------|-------|
-|UP| Demarrage moteur/vis en sens inverse|
-|DOWN| Demarrage moteur/vis en sens normal|
-|OK| Demarrage ventilateur|
-|MENU| Menu suivant: REGLAGE|
+Cet écran permet les essais manuels : ventilation avec **OK**, vis en sens normal avec **DOWN**, vis en sens inverse avec **UP**. **MENU** ouvre les réglages.
 
 ### Menu REGLAGE
-![](images/Screen_Settings.jpg)
 
-Ce menu permet de régler tous les parametres de fonctionnement de la chaudiere.
-Les valeurs sont sauvegardées en EEPROM et récupérée à chaque mise sous tension.
-Une vérification de la validité de la valeur est faite et si hors plage Min/Max, la valeur par defaut est utilisée.
-Les plages des parametres sont compatibles avec la chaudiere et le banc de test.
-Les valeurs par defaut sont compatibles avec la chaudiere.
+```text
+54 12 0 50
+ REGLAGE
+T Start:
+54
+```
 
-Description:
-| Ligne| item 1 | item 2 | item 3 | item 4 |
-|:--------|-------|--|--|--|
-|1| Temperature EAU| Capteur Optique|Nb Blocage moteur/vis|Temperature VIS|
-|2| "REGLAGE"||||
-|3| Label du parametre||||
-|4| Valeur du parametre||||  
+Cet écran permet de modifier les paramètres de fonctionnement. **UP/DOWN** modifient la valeur, **OK** la valide et passe au suivant, **MENU** retourne à `STATS`. Les valeurs sont sauvegardées en EEPROM ; une valeur hors plage est remplacée par la valeur par défaut au démarrage.
 
-Commandes:
-| Bouton | Action|
-|--------|-------|
-|UP| Incremente la valeur|
-|DOWN| Decremente la valeur|
-|OK| Valide et passe au reglage suivant|
-|MENU| Menu suivant: STATS|
+| Label | Description | Min | Max | Défaut |
+|---|---|---:|---:|---:|
+| `T Start` | Seuil bas de démarrage de la chauffe | 28 | 70 | 54 |
+| `T Stop` | Seuil haut d'arrêt de la chauffe | 33 | 71 | 55 |
+| `Cycle` | Durée d'un cycle | 30 | 999 | 240 |
+| `Ventilo` | Durée de ventilation | 20 | 999* | 220 |
+| `Moteur` | Durée de fonctionnement de la vis | 2 | 100* | 10 |
+| `Invers.` | Durée de l'inversion moteur | 1 | 10 | 2 |
+| `Compteur` | Nombre minimal de détections optiques | 2 | 30 | 5 |
+| `Blocages` | Nombre maximal de blocages | 1 | 15 | 3 |
+| `T Secu` | Seuil bas de sécurité eau | 25 | 50 | 27 |
+| `T Vis` | Seuil haut de sécurité vis | 25 | 70 | 50 |
+| `Sonde T` | Affectation des sondes eau/vis | 1 | 2 | 1 |
 
-Liste des parametres:
-| Label | Description|Min|Max|Defaut|
-|--------|-------|-------|-------|-|
-|T Start| Temperature (seuil bas) qui déclenche un cycle de chauffe|28|65|54|
-|T Stop| Temperature (seuil haut) qui stoppe la chauffe|33|66|55|
-|Cycle|Durée d'un cycle|30|254|60|
-|Ventilo|Durée de la ventilation pendant le cycle|2|254|50|
-|Moteur|Durée de fonctionement de la vis pendant le cycle |2|100|10|
-|Invers.|Durée de fonctionnement du moteur en sens en cas de blocage|1|10|2|
-|Compteur|Nombre minimum de detection otpique pour valider le fonctionnement du moteur|2|30|5|
-|Blocages|Nb de blocage maximum avant arret de la chaudiere|1|15|3|
-|T Secu|Temperature (seuil bas) indiquant un foyer eteint. Necessite une action manuelle pour redemarrer|25|50|27|
-|T Vis|Temperature (seuil haut) indiquant que la chaleur se propage dans la vis d'alimentation en plaquettes. Necessite une action manuelle pour redemarrer |25|70|50|
-|Sonde T|Affectation des sondes EAU / VIS|1|2|1|
+\* `Ventilo` et `Moteur` sont aussi limités à `tempo_cycle - 1`.
+
+UP/DOWN peuvent être maintenues : la valeur varie alors environ une fois par seconde.
 
 ### Menu STATS
-![](images/Screen_Stats.jpg)
 
-Description:
-| Ligne| item 1 | item 2 | item 3 | item 4 |
-|:--------|-------|--|--|--|
-|1| Temperature EAU| Capteur Optique|Nb Blocage moteur/vis|Temperature VIS|
-|2| "STATS"||||
-|3| Temps depuis la mise sous tension||||
-|4| Nb total de cycle|Nb total de chauffe|||  
+```text
+54 12 0 50
+  STATS
+2J 3h 0
 
-Commandes:
-| Bouton | Action|
-|--------|-------|
-|UP| -|
-|DOWN| -|
-|OK| Relance la Chaudiere|
-|MENU| Menu suivant: VERSION|
+10 4
+```
+
+Affiche le temps depuis la mise sous tension, le nombre total de cycles et le nombre total de chauffes. **OK** relance la chaudière en `REPOS`; **MENU** passe en `VERSION`.
 
 ### Menu VERSION
-![](images/Screen_Version.jpg)
 
-Description:
-| Ligne| item 1 | item 2 | item 3 | item 4 |
-|:--------|-------|--|--|--|
-|1| Temperature EAU| Capteur Optique|Nb Blocage moteur/vis|Temperature VIS|
-|2| "VERSION"||||
-|3| Date de la version en cours||||
-|4| Commit|||  
+```text
+54 12 0 50
+ VERSION
+21-dec-26
+1.03
+```
 
-Commandes:
-| Bouton | Action|
-|--------|-------|
-|UP| -|
-|DOWN| -|
-|OK| Relance la Chaudiere|
-|MENU| Menu suivant: STATS|
+Affiche la date et le numéro de la version définies dans `config.h`. **OK** relance la chaudière. Dans le code actuel, **MENU** relance également la chaudière ; il ne retourne pas à `STATS`.
+
+### Menu SECU
+
+Le moteur et le ventilateur sont arrêtés. L'écran affiche `SECU:` avec `Te` (température eau trop basse) ou `Tv` (température vis trop haute).
+
+**Normal (T2)**
+
+```text
+54 12 0 50
+SECU: Te
+54 50 3
+12h 20mn
+```
+
+**Debug (T2 + détails T1)**
+
+```text
+54 12 0 50
+SECU: Te
+2 1 0 0 0
+10 4 4 125
+1.03 12h 20mn
+```
+
+- **Normal** : températures actuelles, total des erreurs température et sondes, puis durée depuis l'entrée en sécurité.
+- **Debug** : compteurs d'erreurs individuels, statistiques, numéro de version et durée, en taille 1.
+
+**OK** redémarre la chaudière : chauffage forcé pour `Te`, `REPOS` sinon. **MENU** passe en `ARRET`; **UP/DOWN** changent l'affichage normal/debug.
 
 ### Menu ERREUR
-![](images/Screen_Error.jpg)
 
-Description:
-| Ligne| item 1 | item 2 | item 3 | item 4 |
-|:--------|-------|--|--|--|
-|1| Temperature EAU| Capteur Optique|Nb Blocage moteur/vis|Temperature VIS|
-|2| "ERREUR"||||
-|3| Label de l'erreur. Voir plus bas.|Valeur du parametre ayant declenché l'erreur|||
-|4| Etat du compteur au moment de l'erreur|||
+**Normal (T2)**
 
-Commandes:
-| Bouton | Action|
-|--------|-------|
-|UP| -|
-|DOWN| -|
-|OK| Relance la Chaudiere|
-|MENU| Menu suivant: ARRET|
+```text
+54 12 0 50
+ERR: M
+54 50 3
+12h 20mn
+```
 
-Liste des erreurs:
-| Label | Description|Cause et depannage|
-|--------|-------|-------|
-|0 Sonde T| Aucune sonde de temperature detectée | Fonctionnement impossible. Verifier cablage et le serrage des connecteurs "Thermo"|
-|1 Sonde T| Une seule sonde de temperature detectée| Fonctionnement impossible. Impossible de distinguer si sonde eau ou vis. Verifier cablage et le serrage des connecteurs "Thermo"|
-|X Sonde T| Plus de 2 sondes de temperature detectée| Verifier cablage et le serrage des connecteurs "Thermo" |
-|Moteur| La vis a atteint le nombre maximal de blocages| Debourrer et relancer|
-|T eau | La temperature de l'eau a atteint le seuil bas.| Le foyer ne chauffe plus. Rallumer le feu et demarrer manuellement en appuyant sur "OK"|
-|T vis | La temperature de la vis a atteint le seuil haut. | Danger d'incendie. Verifier la vis puis demarrer en appuyant sur "OK"|
+**Debug (T2 + détails T1)**
 
+```text
+54 12 0 50
+ERR: M
+2 1 0 0 0
+10 4 4 125
+1.03 12h 20mn
+```
 
+Le moteur et le ventilateur sont arrêtés. L'écran affiche `ERR:` avec le code d'erreur, les températures et le total des erreurs.
 
+- **Normal** : températures actuelles, total des erreurs et durée du compteur.
+- **Debug** : compteurs d'erreurs individuels, statistiques, numéro de version et durée, en taille 1.
+
+**OK** redémarre la chaudière en `REPOS`, sauf pour `Te` qui utilise le chauffage forcé. **MENU** passe en `ARRET`; **UP/DOWN** changent l'affichage normal/debug.
+
+| Code | Signification | Conduite à tenir |
+|---|---|---|
+| `Te` | Température de l'eau trop basse | Vérifier le foyer, puis utiliser OK pour un redémarrage forcé |
+| `Tv` | Température de la vis trop haute | Vérifier la surchauffe avant de redémarrer |
+| `0T` | Aucune sonde détectée | Vérifier le câblage et les connecteurs |
+| `1T` | Une seule sonde détectée | Vérifier la présence et le câblage des deux sondes |
+| `xT` | Plus de deux sondes détectées | Vérifier le câblage |
+| `M` | Nombre maximal de blocages moteur atteint | Dégager le moteur avant de redémarrer |
+| `Tr` | Échecs répétés de lecture des températures | Vérifier les sondes et leurs connexions |
+| `S?` / `E?` | Code inconnu | Consulter l'affichage debug |
+
+### Points à connaître
+
+- Il faut identifier la cause d'une sécurité ou d'une erreur avant d'appuyer sur **OK** pour redémarrer.
+- En `SECU`, le compteur de durée est réinitialisé à l'entrée en sécurité. En `ERREUR`, il n'est pas réinitialisé spécifiquement à l'entrée dans ce mode.
+- Les maquettes texte sont simplifiées et ne simulent pas le wrap automatique de l'OLED ; les images matérielles sont conservées.
 
 
 ## Annexe 1: adaptation du PCB
