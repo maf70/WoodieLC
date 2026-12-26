@@ -16,9 +16,9 @@ La chaudiere se compose de:
 - un capteur de temperature (DS18B20) de sécurité placé sur la vis.
 
 Fonctionnement de la chaudiere:
-- En debut de cycle (durée nominale 1 minutes), la vis et le ventilateur sont actionnés
+- En debut de cycle (par exemple 1 minute), la vis et le ventilateur sont actionnés
 - au bout de 10 secondes, la vis d'alimentation est arretée
-- au bout de 50 minutes, le ventilateur est arreté
+- au bout de 50 secondes, le ventilateur est arreté
 - au bout de 1 minute, le cycle recommence
 - Si la temperature de l'eau est atteinte en fin de cycle, arret des cycles de chauffe
 - Dès que la temperature redescend en dessous du seuil bas, redemarrage des cycles de chauffe
@@ -42,9 +42,9 @@ Le hardware du controleur de la chaudiere :
 Pour les tests, un banc de test remplace la chaudiere :
 ![](images/Bench.jpg)
 
-- structure à base de jouet "Knex"
-- un petit moteur 12V remplace le moteur de la vis
-- celui-ci entraine un cd-rom sur lequel est positionné l'optocoupleur
+- Elements imprime en 3D (cf CAD/)
+- un petit moteur 12V (tests avec 60 et 200 tr/mn) remplace le moteur de la vis
+- La vis est solidaire d'un disque à fente pour declencher l'optocoupleur
 - un spot à led (3 W) actionné par le relais du ventilateur simule la combustion activée par la ventilation.
 - la sonde temperature de l'eau est positionné sous le spot
 - la sonde securité mesure la temperature ambiante et peut etre placée sous le spot pour simuler un probleme.
