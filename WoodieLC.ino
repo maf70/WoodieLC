@@ -13,6 +13,7 @@ void restart_boiler(u8 e) {
     etat = e;
     reglage = REGLAGE_NONE;
     tic = 0;
+    nb_cycle = 0;
     tmp_reglage = -1;
     version_display = VERSION_TEMPO;  // Stay in version mode if no power on state
     boiler_screen = BOILER_SCREEN_DEFAULT;
