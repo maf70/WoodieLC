@@ -411,7 +411,7 @@ void loop() {
       mode = MODE_STATS;
       break;
     case MODE_STATS:
-      mode = MODE_VERSION;
+      mode = MODE_ON;
       break;
     case MODE_VERSION:
       restart_boiler(ETAT_REPOS);

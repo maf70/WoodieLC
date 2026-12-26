@@ -77,7 +77,7 @@ La première ligne rappelle toujours la température de l'eau, le nombre de dét
 | **ERREUR** | Affiche `ERR:` avec le code d'erreur, les températures, le total des erreurs et la durée du compteur. | Passe en `ARRET` et arrête les actionneurs. | Passe en `REGLAGE`. | Affichage normal | Affichage debug détaillé en taille 1 |
 | **ARRET** | Affiche `ARRET`, `INV VENTIL` et `VIS REGL.` pour les commandes manuelles. | Force le redémarrage de la chaudière (`ETAT_FORCE_CHAUFFE`). | Démarre le ventilateur. | Démarre le moteur/vis en sens inverse. | Démarre le moteur/vis en sens normal. |
 | **REGLAGE** | Affiche le nom et la valeur du paramètre en cours de modification. | Valide la valeur et passe au paramètre suivant. En fin de liste, redémarre la chaudière. | Passe en `STATS`. | Incrémente la valeur. | Décrémente la valeur. |
-| **STATS** | Affiche le temps depuis la mise sous tension, le nombre total de cycles et le nombre total de chauffes. | Relance la chaudière en `REPOS`. | Passe en `VERSION`. | Aucune action | Aucune action |
+| **STATS** | Affiche le temps depuis la mise sous tension, le nombre total de cycles et le nombre total de chauffes. | Relance la chaudière en `REPOS`. | Revenir en `BOILER` sans redémarrage. | Aucune action | Aucune action |
 
 ### Menu ON
 
@@ -156,7 +156,7 @@ UP/DOWN peuvent être maintenues : la valeur varie alors environ une fois par se
 10 4
 ```
 
-Affiche le temps depuis la mise sous tension, le nombre total de cycles et le nombre total de chauffes. **OK** relance la chaudière en `REPOS`; **MENU** passe en `VERSION`.
+Affiche le temps depuis la mise sous tension, le nombre total de cycles et le nombre total de chauffes. **OK** relance la chaudière en `REPOS`; **MENU** revient en `BOILER` sans redémarrage.
 
 ### Menu VERSION
 
@@ -167,7 +167,7 @@ Affiche le temps depuis la mise sous tension, le nombre total de cycles et le no
 1.03
 ```
 
-Affiche la date et le numéro de la version définies dans `config.h`. **OK** relance la chaudière. Dans le code actuel, **MENU** relance également la chaudière ; il ne retourne pas à `STATS`.
+Affiche la date et le numéro de la version définies dans `config.h`. Ce mode est affiché uniquement au démarrage. En `VERSION`, **OK** et **MENU** relancent la chaudière ; il n'est plus accessible depuis `STATS`.
 
 ### Menu SECU
 
