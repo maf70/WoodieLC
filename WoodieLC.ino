@@ -278,6 +278,11 @@ void loop() {
     affiche_boiler(etat, boiler_screen);
 
     // Button management
+    if (BOK_st > 0 ) {
+      mode = MODE_STOP;
+      Ventilo.arret();
+      MoteurVis.arret();
+    }
     if (BUP_st > 0 ) { boiler_screen = BOILER_SCREEN_DEFAULT ; }
     else if (BDOWN_st > 0 ) { boiler_screen = BOILER_SCREEN_DEBUG ; };
   
@@ -294,8 +299,9 @@ void loop() {
 
     // Button management
     if (BOK_st > 0 ) {
-      if (ERROR_TEMP_SECU == error) restart_boiler(ETAT_FORCE_CHAUFFE);
-      else restart_boiler(ETAT_REPOS);
+      mode = MODE_STOP;
+      Ventilo.arret();
+      MoteurVis.arret();
     }
     if (BUP_st > 0 ) { boiler_screen = BOILER_SCREEN_DEFAULT ; }
     else if (BDOWN_st > 0 ) { boiler_screen = BOILER_SCREEN_DEBUG ; };
@@ -312,8 +318,9 @@ void loop() {
     
     // Button management
     if (BOK_st > 0 ) {
-      if (ERROR_TEMP_SECU == error) restart_boiler(ETAT_FORCE_CHAUFFE);
-      else restart_boiler(ETAT_REPOS);
+      mode = MODE_STOP;
+      Ventilo.arret();
+      MoteurVis.arret();
     }
     if (BUP_st > 0 ) { boiler_screen = BOILER_SCREEN_DEFAULT ; }
     else if (BDOWN_st > 0 ) { boiler_screen = BOILER_SCREEN_DEBUG ; };
@@ -326,17 +333,21 @@ void loop() {
     affiche_stop();
 
     // Button management
-    if (BDOWN_st > 0 ) {
-      MoteurVis.debloque();
-      MoteurVis.demarre(tempo_moteur, 1);
-    } else if (BUP_st > 0 ) {
-      MoteurVis.debloque();
-      MoteurVis.demarre(tempo_moteur, 2);
-    } else if (BOK_st > 0 ) {
-      Ventilo.demarre(tempo_ventilo);
+    if (BOK_st > 0 ) {
+      Ventilo.arret();
+      MoteurVis.arret();
+      restart_boiler(ETAT_FORCE_CHAUFFE);
+    } else {
+      if (BDOWN_st > 0 ) {
+        MoteurVis.debloque();
+        MoteurVis.demarre(tempo_moteur, 1);
+      } else if (BUP_st > 0 ) {
+        MoteurVis.debloque();
+        MoteurVis.demarre(tempo_moteur, 2);
+      }
+      Ventilo.tic(1);
+      MoteurVis.tic(1, optic_seconde);
     }
-    Ventilo.tic(1);
-    MoteurVis.tic(1, optic_seconde);
 
   break;
   
@@ -388,13 +399,13 @@ void loop() {
     case MODE_ON:
     case MODE_ERREUR:
     case MODE_SECU:
-      mode = MODE_STOP;
+      mode = MODE_REGLAGE;
+      reglage = REGLAGE_INIT;
       Ventilo.arret();
       MoteurVis.arret();
       break;
     case MODE_STOP:
-      mode = MODE_REGLAGE;
-      reglage = REGLAGE_INIT;
+      Ventilo.demarre(tempo_ventilo);
       break;
     case MODE_REGLAGE:
       mode = MODE_STATS;

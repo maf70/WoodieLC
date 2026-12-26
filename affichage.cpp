@@ -246,8 +246,8 @@ void affiche_version(void){
 
 void affiche_stop(void){
   display.println("  ARRET ");
-  display.println("INV VENTIL");
-  display.println("VIS  REGL.");
+  display.println("INV  START");
+  display.println("VIS VENTIL");
 }
 
 void affiche_stats(void){
