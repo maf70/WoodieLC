@@ -32,6 +32,13 @@ void restart_boiler(u8 e) {
     sonde_error_X_total = 0;
 }
 
+void enter_error_mode(void) {
+    if (mode != MODE_ERREUR) {
+      tic = 0;
+    }
+    mode = MODE_ERREUR;
+}
+
 void setup() {
   //Serial.begin(115200);
   
@@ -113,7 +120,7 @@ void loop() {
   // 0 refers to the first IC on the wire
   probe_nb = sensors.getDeviceCount();
   if ( probe_nb == 0 ) {
-    mode = MODE_ERREUR;
+    enter_error_mode();
     error = ERROR_0_PROBE;
     sonde_error_0++;
     if ( sonde_error_0_total < 255 ) sonde_error_0_total++;
@@ -125,14 +132,14 @@ void loop() {
     sensors.requestTemperatures(); // Send the command to get temperatures
 
     if ( probe_nb == 1 ) {
-      mode = MODE_ERREUR;
+      enter_error_mode();
       error = ERROR_1_PROBE;
       sonde_error_1++;
       if ( sonde_error_1_total < 255 ) sonde_error_1_total++;
       temperature_eau = -127;
       temperature_vis = -127;
     } else if ( probe_nb > 2 ) {
-      mode = MODE_ERREUR;
+      enter_error_mode();
       error = ERROR_X_PROBE;
       sonde_error_X++;
       if ( sonde_error_X_total < 255 ) sonde_error_X_total++;
@@ -152,15 +159,15 @@ void loop() {
   
   // Check temperature probe errors threshold
   if ( sonde_error_0 >= PROBE_ERROR_MAX ) {
-    mode = MODE_ERREUR;
+    enter_error_mode();
     error = ERROR_0_PROBE;
   }
   if ( sonde_error_1 >= PROBE_ERROR_MAX ) {
-    mode = MODE_ERREUR;
+    enter_error_mode();
     error = ERROR_1_PROBE;
   }
   if ( sonde_error_X >= PROBE_ERROR_MAX ) {
-    mode = MODE_ERREUR;
+    enter_error_mode();
     error = ERROR_X_PROBE;
   }
 
@@ -215,7 +222,7 @@ void loop() {
         tic = 0;
       }
     if ( temperature_error_eau + temperature_error_vis >= PROBE_READ_FAIL_MAX) {
-        mode = MODE_ERREUR;
+        enter_error_mode();
         error = ERROR_TEMP_ERROR;
         memorise_temperature_vis = temperature_vis;
         memorise_temperature_eau = temperature_eau;
@@ -254,7 +261,7 @@ void loop() {
       }
 
       if (blocage >= moteur_blocage_max) {
-        mode = MODE_ERREUR;
+        enter_error_mode();
         error = ERROR_VIS;
         // CORRECTION : arret immediat des actionneurs, sans attendre
         // le tour de boucle suivant en MODE_ERREUR

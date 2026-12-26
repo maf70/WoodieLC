@@ -226,7 +226,7 @@ Le moteur et le ventilateur sont arrêtés. L'écran affiche `ERR:` avec le code
 ### Points à connaître
 
 - En **SECU** ou **ERREUR**, **OK** passe en **ARRET** ; le redémarrage forcé se fait ensuite depuis **ARRET** avec **OK**.
-- En `SECU`, le compteur de durée est réinitialisé à l'entrée en sécurité. En `ERREUR`, il n'est pas réinitialisé spécifiquement à l'entrée dans ce mode.
+- En `SECU` et en `ERREUR`, le compteur de durée est réinitialisé à l'entrée dans le mode, puis continue d'incrémenter.
 - Les maquettes texte sont simplifiées et ne simulent pas le wrap automatique de l'OLED
 
 
