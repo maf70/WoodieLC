@@ -54,12 +54,12 @@ Pour les tests, un banc de test remplace la chaudiere :
 
 ### Boutons
 
-| Bouton | Repère | Rôle général |
-|---|---|---|
-| **MENU** | S1 / A0 | Navigation entre les menus |
-| **OK** | S2 / A1 | Validation, redémarrage ou action selon l'écran |
-| **DOWN** | S3 / A2 | Affichage détaillé ou commande manuelle selon l'écran |
-| **UP** | S4 / A3 | Retour à l'affichage normal ou commande manuelle |
+| Bouton | Rôle général |
+|---|---|
+| **MENU** | Navigation entre les menus |
+| **OK** | Validation, redémarrage ou action selon l'écran |
+| **DOWN** | Affichage détaillé ou commande manuelle selon l'écran |
+| **UP** | Retour à l'affichage normal ou commande manuelle |
 
 Les actions dépendent de l'écran. Les changements d'affichage sont généralement visibles au tour de boucle suivant, environ une seconde.
 
@@ -71,16 +71,16 @@ La première ligne rappelle toujours la température de l'eau, le nombre de dét
 
 | Écran | Description | OK | MENU | UP | DOWN |
 |---|---|---|---|---|---|
-| **VERSION / mise sous tension** | Affiche `VERSION`, la date et le numéro de version. Au démarrage, passe automatiquement en chaudière après environ 3 secondes. | Relance la chaudière en `REPOS`; peut sauter le décompte initial. | Sur `VERSION`, relance la chaudière. Sur `POWER_ON`, aucune action. | Aucune action | Aucune action |
-| **BOILER** | Affiche `REPOS`, `CHAUFFE`, `DEMARRAGE` ou `STOP`, l'avancement du cycle et les statistiques. | Passe en `ARRET` et arrête les actionneurs. | Passe en `REGLAGE`. | Affichage normal | Affichage debug détaillé en taille 1 |
-| **SECU** | Affiche `SECU:` avec `Te`, `Tv` ou `Mo` (blocage moteur), les températures, le total des erreurs et la durée depuis l'entrée en sécurité. | Passe en `ARRET` et arrête les actionneurs. | Passe en `REGLAGE`. | Affichage normal | Affichage debug détaillé en taille 1 |
-| **ERREUR** | Affiche `ERR:` avec le code d'erreur, les températures, le total des erreurs et la durée du compteur. | Passe en `ARRET` et arrête les actionneurs. | Passe en `REGLAGE`. | Affichage normal | Affichage debug détaillé en taille 1 |
+| **VERSION / mise sous tension** | Affiche `VERSION`, la date et le numéro de version. Au démarrage, passe automatiquement en chaudière après environ 3 secondes. | Relance la chaudière en `REPOS`; peut sauter le décompte initial. |  Aucune action | Aucune action | Aucune action |
+| **BOILER** | Affiche `REPOS`, `CHAUFFE`, `DEMARRAGE` ou `STOP`, l'avancement du cycle et les statistiques. | Passe en `ARRET` et arrête les actionneurs. | Passe en `REGLAGE`. | Affichage normal | Affichage détails en taille 1 |
+| **SECU** | Affiche `SECU:` avec `Te`, `Tv` ou `Mo` (blocage moteur), les températures, le total des erreurs et la durée depuis l'entrée en sécurité. | Passe en `ARRET` et arrête les actionneurs. | Passe en `REGLAGE`. | Affichage normal | Affichage détails en taille 1 |
+| **ERREUR** | Affiche `ERR:` avec le code d'erreur, les températures, le total des erreurs et la durée du compteur. | Passe en `ARRET` et arrête les actionneurs. | Passe en `REGLAGE`. | Affichage normal | Affichage détails en taille 1 |
 | **ARRET** | Affiche `ARRET`, `INV VENTIL` et `VIS REGL.` pour les commandes manuelles. | Force le redémarrage de la chaudière (`ETAT_FORCE_CHAUFFE`). | Démarre le ventilateur. | Démarre le moteur/vis en sens inverse. | Démarre le moteur/vis en sens normal. |
 | **REGLAGE** | Affiche le nom et la valeur du paramètre en cours de modification. | Valide la valeur et passe au paramètre suivant. En fin de liste, redémarre la chaudière. | Revient en `BOILER` sans redémarrage. | Incrémente la valeur. | Décrémente la valeur. |
 
 ### Menu ON
 
-**Normal (T2)**
+**Normal**
 
 ```text
 54 12 0 50
@@ -89,7 +89,7 @@ La première ligne rappelle toujours la température de l'eau, le nombre de dét
 4 125
 ```
 
-**Debug (T2 + détails T1)**
+**Debug (+ détails T1)**
 
 ```text
 54 12 0 50
@@ -110,8 +110,8 @@ Les états sont `REPOS` (attente du seuil de démarrage), `CHAUFFE` (cycles norm
 ```text
 54 12 0 50
   ARRET
-INV VENTIL
-VIS  REGL.
+INV  START
+VIS VENTIL
 ```
 
 Cet écran permet les essais manuels : ventilation avec **MENU**, redémarrage forcé de la chaudière avec **OK**, vis en sens normal avec **DOWN**, vis en sens inverse avec **UP**.
@@ -160,7 +160,7 @@ Affiche la date et le numéro de la version définies dans `config.h`. Ce mode e
 
 Le moteur et le ventilateur sont arrêtés. L'écran affiche `SECU:` avec `Te` (température eau trop basse), `Tv` (température vis trop haute) ou `Mo` (blocage moteur maximal atteint).
 
-**Normal (T2)**
+**Normal**
 
 ```text
 54 12 0 50
@@ -169,24 +169,24 @@ SECU: Te
 12h 20mn
 ```
 
-**Debug (T2 + détails T1)**
+**Debug (+ détails T1)**
 
 ```text
 54 12 0 50
 SECU: Te
-2 1 0 0 0
+2 1  0 0 0
 10 4 4 125
 1.03 12h 20mn
 ```
 
 - **Normal** : températures actuelles, total des erreurs température et sondes, puis durée depuis l'entrée en sécurité.
-- **Debug** : compteurs d'erreurs individuels, statistiques, numéro de version et durée, en taille 1.
+- **Debug** : compteurs d'erreurs individuels, statistiques, numéro de version et durée, en fonte taille 1.
 
 **OK** passe en `ARRET` et arrête les actionneurs. **MENU** passe en `REGLAGE`; **UP/DOWN** changent l'affichage normal/debug.
 
 ### Menu ERREUR
 
-**Normal (T2)**
+**Normal**
 
 ```text
 54 12 0 50
@@ -195,12 +195,12 @@ ERR: 0T
 12h 20mn
 ```
 
-**Debug (T2 + détails T1)**
+**Debug (+ détails T1)**
 
 ```text
 54 12 0 50
 ERR: 0T
-2 1 0 0 0
+2 1  0 0 0
 10 4 4 125
 1.03 12h 20mn
 ```
@@ -208,7 +208,7 @@ ERR: 0T
 Le moteur et le ventilateur sont arrêtés. L'écran affiche `ERR:` avec le code d'erreur, les températures et le total des erreurs.
 
 - **Normal** : températures actuelles, total des erreurs et durée du compteur.
-- **Debug** : compteurs d'erreurs individuels, statistiques, numéro de version et durée, en taille 1.
+- **Debug** : compteurs d'erreurs individuels, statistiques, numéro de version et durée, en fonte taille 1.
 
 **OK** passe en `ARRET` et arrête les actionneurs. **MENU** passe en `REGLAGE`; **UP/DOWN** changent l'affichage normal/debug.
 
