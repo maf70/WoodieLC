@@ -250,15 +250,6 @@ void affiche_stop(void){
   display.println("VIS VENTIL");
 }
 
-void affiche_stats(void){
-  display.println("  STATS");
-  affiche_date(1);
-  display.println("");
-  display.print(stat_cycle_total);
-  display.print(" ");
-  display.print(stat_chauffe_total);
-}
-
 void affiche_reglage(void){
     display.println(" REGLAGE");
 }

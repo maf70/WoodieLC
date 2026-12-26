@@ -62,7 +62,7 @@ void gerer_param(T& value, const char* message, int pmin, int pmax,
   if      (up   > 0 ) { tmp_reglage++; }
   else if (down > 0 ) { tmp_reglage--; }
   else if (BOK_st   > 0 ) { value = (T)tmp_reglage; reglage_next = 1; }
-  else if (BMENU_st > 0 ) { mode = MODE_STATS; }
+  else if (BMENU_st > 0 ) { mode = MODE_ON; }
   if      (pmin > tmp_reglage) { tmp_reglage = pmin; }
   else if (pmax < tmp_reglage) { tmp_reglage = pmax; }
   affiche_reglage(message, tmp_reglage);

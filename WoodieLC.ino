@@ -365,18 +365,6 @@ void loop() {
 
   break;
 
-  case MODE_STATS:
-    // Action
-
-    // Display
-    affiche_stats();
-
-    // Button management
-    if (BOK_st > 0 ) {
-      restart_boiler(ETAT_REPOS);
-    }
-  break;
-
   case MODE_POWER_ON:
     if (version_display > 0) version_display--;
   case MODE_VERSION:
@@ -408,9 +396,6 @@ void loop() {
       Ventilo.demarre(tempo_ventilo);
       break;
     case MODE_REGLAGE:
-      mode = MODE_STATS;
-      break;
-    case MODE_STATS:
       mode = MODE_ON;
       break;
     case MODE_VERSION:

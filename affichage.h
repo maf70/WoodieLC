@@ -36,7 +36,6 @@ void affiche_secu(const u8 secu, const u8 screen);
 void affiche_error(const u8 erreur, const u8 screen);
 void affiche_version(void);
 void affiche_stop(void);
-void affiche_stats(void);
 void affiche_reglage(void);
 
 #endif

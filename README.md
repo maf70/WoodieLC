@@ -76,8 +76,7 @@ La première ligne rappelle toujours la température de l'eau, le nombre de dét
 | **SECU** | Affiche `SECU:` avec `Te` ou `Tv`, les températures, le total des erreurs et la durée depuis l'entrée en sécurité. | Passe en `ARRET` et arrête les actionneurs. | Passe en `REGLAGE`. | Affichage normal | Affichage debug détaillé en taille 1 |
 | **ERREUR** | Affiche `ERR:` avec le code d'erreur, les températures, le total des erreurs et la durée du compteur. | Passe en `ARRET` et arrête les actionneurs. | Passe en `REGLAGE`. | Affichage normal | Affichage debug détaillé en taille 1 |
 | **ARRET** | Affiche `ARRET`, `INV VENTIL` et `VIS REGL.` pour les commandes manuelles. | Force le redémarrage de la chaudière (`ETAT_FORCE_CHAUFFE`). | Démarre le ventilateur. | Démarre le moteur/vis en sens inverse. | Démarre le moteur/vis en sens normal. |
-| **REGLAGE** | Affiche le nom et la valeur du paramètre en cours de modification. | Valide la valeur et passe au paramètre suivant. En fin de liste, redémarre la chaudière. | Passe en `STATS`. | Incrémente la valeur. | Décrémente la valeur. |
-| **STATS** | Affiche le temps depuis la mise sous tension, le nombre total de cycles et le nombre total de chauffes. | Relance la chaudière en `REPOS`. | Revenir en `BOILER` sans redémarrage. | Aucune action | Aucune action |
+| **REGLAGE** | Affiche le nom et la valeur du paramètre en cours de modification. | Valide la valeur et passe au paramètre suivant. En fin de liste, redémarre la chaudière. | Revient en `BOILER` sans redémarrage. | Incrémente la valeur. | Décrémente la valeur. |
 
 ### Menu ON
 
@@ -126,7 +125,7 @@ T Start:
 54
 ```
 
-Cet écran permet de modifier les paramètres de fonctionnement. **UP/DOWN** modifient la valeur, **OK** la valide et passe au suivant, **MENU** retourne à `STATS`. Les valeurs sont sauvegardées en EEPROM ; une valeur hors plage est remplacée par la valeur par défaut au démarrage.
+Cet écran permet de modifier les paramètres de fonctionnement. **UP/DOWN** modifient la valeur, **OK** la valide et passe au suivant, **MENU** revient en `BOILER`. Les valeurs sont sauvegardées en EEPROM ; une valeur hors plage est remplacée par la valeur par défaut au démarrage.
 
 | Label | Description | Min | Max | Défaut |
 |---|---|---:|---:|---:|
@@ -146,18 +145,6 @@ Cet écran permet de modifier les paramètres de fonctionnement. **UP/DOWN** mod
 
 UP/DOWN peuvent être maintenues : la valeur varie alors environ une fois par seconde.
 
-### Menu STATS
-
-```text
-54 12 0 50
-  STATS
-2J 3h 0
-
-10 4
-```
-
-Affiche le temps depuis la mise sous tension, le nombre total de cycles et le nombre total de chauffes. **OK** relance la chaudière en `REPOS`; **MENU** revient en `BOILER` sans redémarrage.
-
 ### Menu VERSION
 
 ```text
@@ -167,7 +154,7 @@ Affiche le temps depuis la mise sous tension, le nombre total de cycles et le no
 1.03
 ```
 
-Affiche la date et le numéro de la version définies dans `config.h`. Ce mode est affiché uniquement au démarrage. En `VERSION`, **OK** et **MENU** relancent la chaudière ; il n'est plus accessible depuis `STATS`.
+Affiche la date et le numéro de la version définies dans `config.h`. Ce mode est affiché uniquement au démarrage. En `VERSION`, **OK** et **MENU** relancent la chaudière.
 
 ### Menu SECU
 

@@ -84,7 +84,6 @@
 #define MODE_ON        1
 #define MODE_STOP      2
 #define MODE_REGLAGE   3
-#define MODE_STATS     4
 #define MODE_VERSION   5
 #define MODE_ERREUR    6
 #define MODE_POWER_ON  7
