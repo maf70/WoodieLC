@@ -261,10 +261,14 @@ void loop() {
       }
 
       if (blocage >= moteur_blocage_max) {
-        enter_error_mode();
+        mode = MODE_SECU;
         error = ERROR_VIS;
+        memorise_temperature_vis = temperature_vis;
+        memorise_temperature_eau = temperature_eau;
+        etat = ETAT_STOP;
+        tic = 0;
         // CORRECTION : arret immediat des actionneurs, sans attendre
-        // le tour de boucle suivant en MODE_ERREUR
+        // le tour de boucle suivant en MODE_SECU
         Ventilo.arret();
         MoteurVis.arret();
       } else {

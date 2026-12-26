@@ -73,7 +73,7 @@ La première ligne rappelle toujours la température de l'eau, le nombre de dét
 |---|---|---|---|---|---|
 | **VERSION / mise sous tension** | Affiche `VERSION`, la date et le numéro de version. Au démarrage, passe automatiquement en chaudière après environ 3 secondes. | Relance la chaudière en `REPOS`; peut sauter le décompte initial. | Sur `VERSION`, relance la chaudière. Sur `POWER_ON`, aucune action. | Aucune action | Aucune action |
 | **BOILER** | Affiche `REPOS`, `CHAUFFE`, `DEMARRAGE` ou `STOP`, l'avancement du cycle et les statistiques. | Passe en `ARRET` et arrête les actionneurs. | Passe en `REGLAGE`. | Affichage normal | Affichage debug détaillé en taille 1 |
-| **SECU** | Affiche `SECU:` avec `Te` ou `Tv`, les températures, le total des erreurs et la durée depuis l'entrée en sécurité. | Passe en `ARRET` et arrête les actionneurs. | Passe en `REGLAGE`. | Affichage normal | Affichage debug détaillé en taille 1 |
+| **SECU** | Affiche `SECU:` avec `Te`, `Tv` ou `Mo` (blocage moteur), les températures, le total des erreurs et la durée depuis l'entrée en sécurité. | Passe en `ARRET` et arrête les actionneurs. | Passe en `REGLAGE`. | Affichage normal | Affichage debug détaillé en taille 1 |
 | **ERREUR** | Affiche `ERR:` avec le code d'erreur, les températures, le total des erreurs et la durée du compteur. | Passe en `ARRET` et arrête les actionneurs. | Passe en `REGLAGE`. | Affichage normal | Affichage debug détaillé en taille 1 |
 | **ARRET** | Affiche `ARRET`, `INV VENTIL` et `VIS REGL.` pour les commandes manuelles. | Force le redémarrage de la chaudière (`ETAT_FORCE_CHAUFFE`). | Démarre le ventilateur. | Démarre le moteur/vis en sens inverse. | Démarre le moteur/vis en sens normal. |
 | **REGLAGE** | Affiche le nom et la valeur du paramètre en cours de modification. | Valide la valeur et passe au paramètre suivant. En fin de liste, redémarre la chaudière. | Revient en `BOILER` sans redémarrage. | Incrémente la valeur. | Décrémente la valeur. |
@@ -158,7 +158,7 @@ Affiche la date et le numéro de la version définies dans `config.h`. Ce mode e
 
 ### Menu SECU
 
-Le moteur et le ventilateur sont arrêtés. L'écran affiche `SECU:` avec `Te` (température eau trop basse) ou `Tv` (température vis trop haute).
+Le moteur et le ventilateur sont arrêtés. L'écran affiche `SECU:` avec `Te` (température eau trop basse), `Tv` (température vis trop haute) ou `Mo` (blocage moteur maximal atteint).
 
 **Normal (T2)**
 
@@ -190,7 +190,7 @@ SECU: Te
 
 ```text
 54 12 0 50
-ERR: M
+ERR: 0T
 54 50 3
 12h 20mn
 ```
@@ -199,7 +199,7 @@ ERR: M
 
 ```text
 54 12 0 50
-ERR: M
+ERR: 0T
 2 1 0 0 0
 10 4 4 125
 1.03 12h 20mn
@@ -219,7 +219,7 @@ Le moteur et le ventilateur sont arrêtés. L'écran affiche `ERR:` avec le code
 | `0T` | Aucune sonde détectée | Vérifier le câblage et les connecteurs |
 | `1T` | Une seule sonde détectée | Vérifier la présence et le câblage des deux sondes |
 | `xT` | Plus de deux sondes détectées | Vérifier le câblage |
-| `M` | Nombre maximal de blocages moteur atteint | Dégager le moteur avant de redémarrer |
+| `Mo` | Nombre maximal de blocages moteur atteint (mode `SECU`) | Dégager le moteur avant de redémarrer |
 | `Tr` | Échecs répétés de lecture des températures | Vérifier les sondes et leurs connexions |
 | `S?` / `E?` | Code inconnu | Consulter l'affichage debug |
 

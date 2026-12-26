@@ -182,6 +182,9 @@ void affiche_secu(const u8 secu, const u8 screen){
     case ERROR_TEMP_VIS:
       display.print("Tv");
       break;
+    case ERROR_VIS:
+      display.print("Mo");
+      break;
     default:
       display.print("S?");
   }
@@ -212,9 +215,6 @@ void affiche_error(const u8 erreur, const u8 screen){
       break;
     case ERROR_X_PROBE:
       display.print("xT");
-      break;
-    case ERROR_VIS:
-      display.print("M");
       break;
     case ERROR_TEMP_ERROR:
       display.print("Tr");
